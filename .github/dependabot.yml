@@ -33,6 +33,9 @@ updates:
       include: "scope"
     # 忽略大版本升级，避免 Next.js/React major 直接合入破坏静态导出构建
     ignore:
+      # 全局忽略所有依赖的 major 升级（2026-12-05 起生效）
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "next"
         update-types: ["version-update:semver-major"]
       - dependency-name: "react"
@@ -57,5 +60,7 @@ updates:
       include: "scope"
     # v5 换用 @actions/artifact v6，与 deploy-pages@v5 的 v2 客户端跨代不兼容，禁止自动升级
     ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "actions/upload-pages-artifact"
         update-types: ["version-update:semver-major"]
